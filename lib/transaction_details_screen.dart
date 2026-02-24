@@ -205,7 +205,11 @@ class _ActionGrid extends StatelessWidget {
 }
 
 class _ActionChip extends StatelessWidget {
-  final IconData icon;\n  final String title;\n  final String subtitle;\n  final Color iconColor;\n
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final Color iconColor;
+
   const _ActionChip({required this.icon, required this.title, required this.subtitle, required this.iconColor});
 
   @override
@@ -274,4 +278,3 @@ class _Footer extends StatelessWidget {
     );
   }
 }
-

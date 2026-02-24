@@ -165,14 +165,25 @@ class _GoalsSection extends StatelessWidget {
 }
 
 class _GoalCard extends StatelessWidget {
-  final String emoji, title, target, current;\\n  final double percentage;\\n  final Color color;\\n\n  const _GoalCard({required this.emoji, required this.title, required this.target, required this.current, required this.percentage, required this.color});\n\n  @override\n  Widget @override
-  build(BuildContext context) {\n    return Container(\n      padding: const EdgeInsets.all(16),\n      decoration: BoxDecoration(\n        color: const Color(0xFF241a30), 
+  final String emoji, title, target, current;
+  final double percentage;
+  final Color color;
+
+  const _GoalCard({required this.emoji, required this.title, required this.target, required this.current, required this.percentage, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: const Color(0xFF241a30), 
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: const Color(0xFF3a2d4a))
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [\n          CircleAvatar(backgroundColor: color.withOpacity(0.2), radius: 28, child: Text(emoji, style: const TextStyle(fontSize: 24))),          
+        children: [
+          CircleAvatar(backgroundColor: color.withOpacity(0.2), radius: 28, child: Text(emoji, style: const TextStyle(fontSize: 24))),          
           const SizedBox(height: 12),          
           Text(title, style: GoogleFonts.spaceGrotesk(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),          
           Text('Target: $target', style: GoogleFonts.spaceGrotesk(color: Colors.grey[400], fontSize: 12)),          
@@ -180,7 +191,8 @@ class _GoalCard extends StatelessWidget {
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text(current, style: GoogleFonts.spaceGrotesk(color: color, fontWeight: FontWeight.bold, fontSize: 18)), Text('${(percentage * 100).toInt()}% ', style: GoogleFonts.spaceGrotesk(color: Colors.grey[300], fontSize: 12))]),          
           const SizedBox(height: 8),          
           LinearProgressIndicator(value: percentage, backgroundColor: Colors.grey[800], valueColor: AlwaysStoppedAnimation<Color>(color)),          
-        ],\n      ),      
+        ],
+      ),      
     );    
   }
 }
@@ -205,16 +217,39 @@ class _RecentActivity extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [\n        Text('Recent Stashed', style: GoogleFonts.spaceGrotesk(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),\n        const SizedBox(height: 16),        
-        _ActivityItem(emoji: '🏍️', title: 'Dream Ride', subtitle: 'Auto-save', amount: '+\$50.00', color: const Color(0xFF7f13ec).withOpacity(0.2)),\n        const SizedBox(height: 12),        
-        _ActivityItem(emoji: '✈️', title: 'Trip to BKK', subtitle: 'Manual deposit', amount: '+\$100.00', color: Colors.cyan.withOpacity(0.2)),\n      ],\n    );    
+      children: [
+        Text('Recent Stashed', style: GoogleFonts.spaceGrotesk(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 16),        
+        _ActivityItem(emoji: '🏍️', title: 'Dream Ride', subtitle: 'Auto-save', amount: '+\$50.00', color: const Color(0xFF7f13ec).withOpacity(0.2)),
+        const SizedBox(height: 12),        
+        _ActivityItem(emoji: '✈️', title: 'Trip to BKK', subtitle: 'Manual deposit', amount: '+\$100.00', color: Colors.cyan.withOpacity(0.2)),
+      ],
+    );    
   }
 }
 
 class _ActivityItem extends StatelessWidget {
-  final String emoji, title, subtitle, amount;\\n  final Color color;\\n\n  const _ActivityItem({required this.emoji, required this.title, required this.subtitle, required this.amount, required this.color});\n\n  @override\n  Widget @override
-  build(BuildContext context) {\n    return Container(\n      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),\n      decoration: BoxDecoration(color: const Color(0xFF241a30), borderRadius: BorderRadius.circular(16), border: Border.all(color: const Color(0xFF3a2d4a))),\n      child: Row(\n        children: [\n          CircleAvatar(backgroundColor: color, child: Text(emoji, style: const TextStyle(fontSize: 20))),\n          const SizedBox(width: 12),          
-          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: GoogleFonts.spaceGrotesk(color: Colors.white, fontWeight: FontWeight.bold)), Text(subtitle, style: GoogleFonts.spaceGrotesk(color: Colors.grey[400], fontSize: 12))]),\n          const Spacer(),\n          Text(amount, style: GoogleFonts.spaceGrotesk(color: const Color(0xFF7f13ec), fontWeight: FontWeight.bold, fontSize: 16)),\n        ],\n      ),\n    );\n  }
+  final String emoji, title, subtitle, amount;
+  final Color color;
+
+  const _ActivityItem({required this.emoji, required this.title, required this.subtitle, required this.amount, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(color: const Color(0xFF241a30), borderRadius: BorderRadius.circular(16), border: Border.all(color: const Color(0xFF3a2d4a))),
+      child: Row(
+        children: [
+          CircleAvatar(backgroundColor: color, child: Text(emoji, style: const TextStyle(fontSize: 20))),
+          const SizedBox(width: 12),          
+          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: GoogleFonts.spaceGrotesk(color: Colors.white, fontWeight: FontWeight.bold)), Text(subtitle, style: GoogleFonts.spaceGrotesk(color: Colors.grey[400], fontSize: 12))]),
+          const Spacer(),
+          Text(amount, style: GoogleFonts.spaceGrotesk(color: const Color(0xFF7f13ec), fontWeight: FontWeight.bold, fontSize: 16)),
+        ],
+      ),
+    );
+  }
 }
 
 class _FloatingAddButton extends StatelessWidget {
@@ -246,10 +281,28 @@ class _BottomNavBar extends StatelessWidget {
          decoration: BoxDecoration(color: const Color(0xFF191022).withOpacity(0.95), border: Border(top: BorderSide(color: Colors.white.withOpacity(0.1)))),
          child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [\n            _buildNavItem(Icons.home, 'Home', false, context),\n            _buildNavItem(Icons.credit_card, 'Cards', false, context),\n            _buildNavItem(Icons.savings, 'Goals', true, context, isCentral: true),\n            _buildNavItem(Icons.analytics, 'Stats', false, context),\n            _buildNavItem(Icons.person, 'Profile', false, context),\n          ],\n        ),        
+          children: [
+            _buildNavItem(Icons.home, 'Home', false, context),
+            _buildNavItem(Icons.credit_card, 'Cards', false, context),
+            _buildNavItem(Icons.savings, 'Goals', true, context, isCentral: true),
+            _buildNavItem(Icons.analytics, 'Stats', false, context),
+            _buildNavItem(Icons.person, 'Profile', false, context),
+          ],
+        ),        
       ),      
     );    
   }
 
-  Widget _buildNavItem(IconData icon, String label, bool isActive, BuildContext context, {bool isCentral = false}) {\n    final color = isActive ? Theme.of(context).primaryColor : Colors.grey[400];\n    if (isCentral) { return Column(mainAxisSize: MainAxisSize.min, children: [const SizedBox(height: 12), Text(label, style: GoogleFonts.spaceGrotesk(color: color, fontSize: 10, fontWeight: FontWeight.bold))]); } \n    return InkWell(\n      onTap: () {},\n      borderRadius: BorderRadius.circular(24),\n      child: Padding(\n        padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),\n        child: Column(mainAxisSize: MainAxisSize.min, children: [Icon(icon, color: color), const SizedBox(height: 4), Text(label, style: GoogleFonts.spaceGrotesk(color: color, fontSize: 10))]),\n      ),\n    );\n  }\n}
-
+  Widget _buildNavItem(IconData icon, String label, bool isActive, BuildContext context, {bool isCentral = false}) {
+    final color = isActive ? Theme.of(context).primaryColor : Colors.grey[400];
+    if (isCentral) { return Column(mainAxisSize: MainAxisSize.min, children: [const SizedBox(height: 12), Text(label, style: GoogleFonts.spaceGrotesk(color: color, fontSize: 10, fontWeight: FontWeight.bold))]); } 
+    return InkWell(
+      onTap: () {},
+      borderRadius: BorderRadius.circular(24),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [Icon(icon, color: color), const SizedBox(height: 4), Text(label, style: GoogleFonts.spaceGrotesk(color: color, fontSize: 10))]),
+      ),
+    );
+  }
+}
