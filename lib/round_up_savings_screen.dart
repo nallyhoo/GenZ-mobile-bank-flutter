@@ -254,11 +254,48 @@ class _GoalSelection extends StatelessWidget {
 }
 
 class _GoalCard extends StatelessWidget {
-  final String imageUrl, title, current, total;\n  final double percentage;\n  final bool isActive;\n\n  const _GoalCard({required this.imageUrl, required this.title, required this.current, required this.total, required this.percentage, this.isActive = false});\n\n  @override\n  Widget @override
-  build(BuildContext context) {\n    return Container(\n      width: 160,\n      margin: const EdgeInsets.only(right: 12),\n      padding: const EdgeInsets.all(4),\n      decoration: BoxDecoration(\n        color: const Color(0xFF1c2630),\n        borderRadius: BorderRadius.circular(24),\n        border: Border.all(color: isActive ? const Color(0xFF137fec) : Colors.transparent, width: 2)\n      ),\n      child: Column(\n        crossAxisAlignment: CrossAxisAlignment.start,\n        children: [\n          Expanded(\n            child: ClipRRect(\n              borderRadius: BorderRadius.circular(20),\n              child: Image.network(imageUrl, fit: BoxFit.cover, width: double.infinity, color: isActive ? null : Colors.grey, colorBlendMode: isActive ? null : BlendMode.saturation),              
+  final String imageUrl, title, current, total;
+  final double percentage;
+  final bool isActive;
+
+  const _GoalCard({required this.imageUrl, required this.title, required this.current, required this.total, required this.percentage, this.isActive = false});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 160,
+      margin: const EdgeInsets.only(right: 12),
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: const Color(0xFF1c2630),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: isActive ? const Color(0xFF137fec) : Colors.transparent, width: 2)
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: Image.network(imageUrl, fit: BoxFit.cover, width: double.infinity, color: isActive ? null : Colors.grey, colorBlendMode: isActive ? null : BlendMode.saturation),              
             ),            
-          ),\n          Padding(\n            padding: const EdgeInsets.all(8.0),\n            child: Column(\n              crossAxisAlignment: CrossAxisAlignment.start,\n              children: [\n                Text(title, style: GoogleFonts.inter(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14)),\n                const SizedBox(height: 8),\n                LinearProgressIndicator(value: percentage, backgroundColor: Colors.grey[800], valueColor: AlwaysStoppedAnimation<Color>(const Color(0xFF137fec))),\n                const SizedBox(height: 4),\n                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text(current, style: GoogleFonts.inter(color: Colors.grey[400], fontSize: 10)), Text(total, style: GoogleFonts.inter(color: Colors.grey[400], fontSize: 10))])\n              ],\n            ),\n          )\n        ],\n      ),      
-    );    
+          ),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: GoogleFonts.inter(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14)),
+                const SizedBox(height: 8),
+                LinearProgressIndicator(value: percentage, backgroundColor: Colors.grey[800], valueColor: AlwaysStoppedAnimation<Color>(const Color(0xFF137fec))),
+                const SizedBox(height: 4),
+                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text(current, style: GoogleFonts.inter(color: Colors.grey[400], fontSize: 10)), Text(total, style: GoogleFonts.inter(color: Colors.grey[400], fontSize: 10))])
+              ],
+            ),
+          )
+        ],
+      ),
+    );
   }
 }
 
@@ -271,18 +308,41 @@ class _RecentActivity extends StatelessWidget {
       padding: const EdgeInsets.all(16.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [\n          Text('Recent Round-Ups', style: GoogleFonts.inter(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),\n          const SizedBox(height: 16),          
+        children: [
+          Text('Recent Round-Ups', style: GoogleFonts.inter(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
+          const SizedBox(height: 16),
           _ActivityItem(icon: Icons.fastfood, title: 'Burger King', time: 'Today, 12:30 PM', amount: '+\$0.75', originalAmount: '\$6.25', color: Colors.red[400]!),
           _ActivityItem(icon: Icons.local_taxi, title: 'PassApp Taxi', time: 'Yesterday, 5:45 PM', amount: '+\$0.20', originalAmount: '\$1.80', color: Colors.blue[400]!),
-        ],\n      ),      
-    );    
+        ],
+      ),
+    );
   }
 }
 
 class _ActivityItem extends StatelessWidget {
-  final IconData icon;\\n  final String title, time, amount, originalAmount;\\n  final Color color;\\n\n  const _ActivityItem({required this.icon, required this.title, required this.time, required this.amount, required this.originalAmount, required this.color});\n\n  @override\n  Widget @override
-  build(BuildContext context) {\n    return Container(\n      padding: const EdgeInsets.all(12),\n      margin: const EdgeInsets.only(bottom: 8),\n      decoration: BoxDecoration(color: const Color(0xFF1c2630), borderRadius: BorderRadius.circular(12)),\n      child: Row(\n        children: [\n          CircleAvatar(backgroundColor: color.withOpacity(0.2), child: Icon(icon, color: color)),\n          const SizedBox(width: 12),          
-          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: GoogleFonts.inter(color: Colors.white, fontWeight: FontWeight.bold)), Text(time, style: GoogleFonts.inter(color: Colors.grey[400], fontSize: 12))]),\n          const Spacer(),\n          Column(crossAxisAlignment: CrossAxisAlignment.end, children: [Text(amount, style: GoogleFonts.inter(color: const Color(0xFF137fec), fontWeight: FontWeight.bold)), Text(originalAmount, style: GoogleFonts.inter(color: Colors.grey[400], fontSize: 12, decoration: TextDecoration.lineThrough))]),\n        ],\n      ),\n    );\n  }
+  final IconData icon;
+  final String title, time, amount, originalAmount;
+  final Color color;
+
+  const _ActivityItem({required this.icon, required this.title, required this.time, required this.amount, required this.originalAmount, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.only(bottom: 8),
+      decoration: BoxDecoration(color: const Color(0xFF1c2630), borderRadius: BorderRadius.circular(12)),
+      child: Row(
+        children: [
+          CircleAvatar(backgroundColor: color.withOpacity(0.2), child: Icon(icon, color: color)),
+          const SizedBox(width: 12),
+          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: GoogleFonts.inter(color: Colors.white, fontWeight: FontWeight.bold)), Text(time, style: GoogleFonts.inter(color: Colors.grey[400], fontSize: 12))]),
+          const Spacer(),
+          Column(crossAxisAlignment: CrossAxisAlignment.end, children: [Text(amount, style: GoogleFonts.inter(color: const Color(0xFF137fec), fontWeight: FontWeight.bold)), Text(originalAmount, style: GoogleFonts.inter(color: Colors.grey[400], fontSize: 12, decoration: TextDecoration.lineThrough))]),
+        ],
+      ),
+    );
+  }
 }
 
 class _SaveChangesButton extends StatelessWidget {

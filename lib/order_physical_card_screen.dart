@@ -76,7 +76,6 @@ class _CardPreview extends StatelessWidget {
           image: NetworkImage('https://lh3.googleusercontent.com/aida-public/AB6AXuDkwZ_EM9geblS8GoX7ds4TEWHUD3JmMHYpGvcOSJ4s2KWB-IZpoOH2KPo6u_l93Pbw-VjRY8op8HgIlc_RkNguWjgpyKbdUsFXn77FEzEilVGGRkenlumNA-O4KHTjQGL7XF-D7DzL_SYcPEZuUV-8iOhIjAC9uj0iFmKOe7Nbnw26arxhoOFLEt24RhhaDljKXgrL9n_R2qB9n8rmAx3X5dINPmK0Hbt6p_NYCwAuK5DdV0ChuszPzQZIgmVqU8gnnCRElwrS2bU'),
           fit: BoxFit.cover,
           opacity: 0.8,
-          blendMode: BlendMode.overlay,
         ),
         gradient: const LinearGradient(
           colors: [Color(0xFF1f2937), Colors.black],
@@ -263,7 +262,7 @@ class _DeliveryAddress extends StatelessWidget {
               const SizedBox(height: 12),
                Row(
                   children: [
-                      const Icon(Icons.home_pin, color: Color(0xFF137fec)),
+                      const Icon(Icons.home, color: Color(0xFF137fec)),
                       const SizedBox(width: 12),
                       Expanded(
                           child: Column(

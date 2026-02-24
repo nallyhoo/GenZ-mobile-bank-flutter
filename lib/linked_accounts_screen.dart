@@ -189,7 +189,7 @@ class _AccountCard extends StatelessWidget {
             const SizedBox(height: 16),
             Row(
               children: [
-                Text(accountNumber, style: GoogleFonts.inter(color: Colors.grey[400], fontFamily: 'monospace')), 
+                Text(accountNumber, style: GoogleFonts.inter(color: Colors.grey[400])),
                 const SizedBox(width: 8),
                 Container(width: 8, height: 8, decoration: BoxDecoration(shape: BoxShape.circle, color: isActive ? Colors.green : Colors.red)),
                 const Spacer(),

@@ -161,7 +161,7 @@ class _MerchantDetailsCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(color: Colors.green.withOpacity(0.1), borderRadius: BorderRadius.circular(8)),
                 child: Row(children: [const Icon(Icons.check_circle, color: Colors.green, size: 16), const SizedBox(width: 4), Text(value, style: GoogleFonts.manrope(color: Colors.green, fontWeight: FontWeight.bold))])) 
-            : Text(value, style: GoogleFonts.mono(color: Colors.white, fontWeight: FontWeight.bold)),
+            : Text(value, style: GoogleFonts.sourceCodePro(color: Colors.white, fontWeight: FontWeight.bold)),
       ],
     );
   }

@@ -184,7 +184,7 @@ class _SettingsMenu extends StatelessWidget {
           _buildSectionHeader('Account'),
           _buildMenuCard([
             _MenuItem(icon: Icons.person, title: 'Personal Info', subtitle: 'Name, Email, Address'),
-            _MenuItem(icon: Icons.shield_lock, title: 'Security & FaceID', subtitle: 'Password, Biometrics'),
+            _MenuItem(icon: Icons.security, title: 'Security & FaceID', subtitle: 'Password, Biometrics'),
           ]),
           const SizedBox(height: 24),
           _buildSectionHeader('Preferences'),
