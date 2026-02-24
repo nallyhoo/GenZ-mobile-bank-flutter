@@ -81,8 +81,8 @@ class _CardPreview extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('•••• •••• •••• 4291', style: GoogleFonts.mono(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold, letterSpacing: 1.5)),
-              Text('12/28', style: GoogleFonts.mono(color: Colors.grey[400], fontSize: 14)),
+              Text('•••• •••• •••• 4291', style: GoogleFonts.sourceCodePro(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold, letterSpacing: 1.5)),
+              Text('12/28', style: GoogleFonts.sourceCodePro(color: Colors.grey[400], fontSize: 14)),
             ],
           )
         ],
@@ -122,7 +122,13 @@ class _SecuritySettings extends StatelessWidget {
 }
 
 class _SettingsTile extends StatelessWidget {
-  final IconData icon;\n  final Color iconColor;\n  final String title;\n  final String subtitle;\n  final bool switchValue;\n  final Function(bool) onChanged;\n
+  final IconData icon;
+  final Color iconColor;
+  final String title;
+  final String subtitle;
+  final bool switchValue;
+  final Function(bool) onChanged;
+
   const _SettingsTile({
     required this.icon, 
     required this.iconColor, 
@@ -193,7 +199,12 @@ class _SpendingLimits extends StatelessWidget {
 }
 
 class _LimitSlider extends StatelessWidget {
-  final IconData icon;\n  final String title;\n  final double value;\n  final double max;\n  final String displayValue;\n
+  final IconData icon;
+  final String title;
+  final double value;
+  final double max;
+  final String displayValue;
+
   const _LimitSlider({required this.icon, required this.title, required this.value, required this.max, required this.displayValue});
 
   @override
@@ -267,7 +278,10 @@ class _QuickActionsFooter extends StatelessWidget {
 }
 
 class _ActionChip extends StatelessWidget {
-  final IconData icon;\n  final String label;\n  final Color color;\n  const _ActionChip({required this.icon, required this.label, required this.color});
+  final IconData icon;
+  final String label;
+  final Color color;
+  const _ActionChip({required this.icon, required this.label, required this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -293,7 +307,8 @@ class _ActionChip extends StatelessWidget {
 
 
 class _SectionHeader extends StatelessWidget {
-  final String title;\n
+  final String title;
+
   const _SectionHeader({required this.title});
 
   @override

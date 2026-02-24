@@ -1,1 +1,453 @@
-\'package:flutter/material.dart\';\nimport \'package:google_fonts/google_fonts.dart\';\n\nclass MobileTopUpScreen extends StatefulWidget {\n  const MobileTopUpScreen({super.key});\n\n  @override\n  State<MobileTopUpScreen> createState() => _MobileTopUpScreenState();\n}\n\nclass _MobileTopUpScreenState extends State<MobileTopUpScreen> {\n  String _selectedAmount = \'\$5.00\';\n  String _selectedCarrier = \'Cellcard\';\n\n  @override\n  Widget build(BuildContext context) {\n    const surfaceDark = Color(0xFF1C2E22);\n    const backgroundDark = Color(0xFF102216);\n\n    return Scaffold(\n      backgroundColor: surfaceDark,\n      appBar: AppBar(\n        backgroundColor: surfaceDark,\n        elevation: 0,\n        leading: IconButton(\n          icon: const Icon(Icons.arrow_back, color: Colors.white),\n          onPressed: () {},\n        ),\n        title: Text(\'Mobile Top-Up\', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: Colors.white)),\n        centerTitle: true,\n        actions: [\n          IconButton(\n            icon: const Icon(Icons.history, color: Colors.white),\n            onPressed: () {},\n          ),\n        ],\n      ),\n      body: Column(\n        children: [\n          Expanded(\n            child: SingleChildScrollView(\n              padding: const EdgeInsets.symmetric(horizontal: 24.0),\n              child: Column(\n                crossAxisAlignment: CrossAxisAlignment.start,\n                children: [\n                  const SizedBox(height: 16),\n                  const _PhoneNumberInput(),\n                  const SizedBox(height: 24),\n                  const _RecentContacts(),\n                  const SizedBox(height: 24),\n                  _CarrierSelection(selectedCarrier: _selectedCarrier, onCarrierSelected: (carrier) => setState(() => _selectedCarrier = carrier)),\n                  const SizedBox(height: 32),\n                  _AmountGrid(selectedAmount: _selectedAmount, onAmountSelected: (amount) => setState(() => _selectedAmount = amount)),\n                  const SizedBox(height: 32),\n                  const _PromoBanner(),\n                  const SizedBox(height: 150), // Space for bottom sheet\n                ],\n              ),\n            ),\n          ),\n        ],\n      ),\n      bottomSheet: const _BottomAction(),\n    );\n  }\n}\n\nclass _PhoneNumberInput extends StatelessWidget {\n  const _PhoneNumberInput();\n\n  @override\n  Widget build(BuildContext context) {\n    const primaryColor = Color(0xFF13EC5B);\n\n    return Column(\n      crossAxisAlignment: CrossAxisAlignment.start,\n      children: [\n        Text(\'Phone Number\', style: GoogleFonts.plusJakartaSans(color: Colors.grey[400], fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 1)),\n        const SizedBox(height: 12),\n        TextField(\n          controller: TextEditingController(text: \'92 883 412\'),\n          keyboardType: TextInputType.phone,\n          style: GoogleFonts.plusJakartaSans(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),\n          decoration: InputDecoration(\n            filled: true,\n            fillColor: const Color(0x33000000),\n            border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),\n            prefixIcon: Padding(\n              padding: const EdgeInsets.only(left: 16, top: 18, right: 8),\n              child: Text(\'+855\', style: GoogleFonts.plusJakartaSans(color: Colors.grey[400], fontSize: 22, fontWeight: FontWeight.bold)),\n            ),\n            suffixIcon: Container(\n              margin: const EdgeInsets.all(6),\n              decoration: BoxDecoration(\n                color: const Color(0xFF1C2E22),\n                borderRadius: BorderRadius.circular(12)\n              ),\n              child: IconButton(\n                icon: const Icon(Icons.contacts, color: primaryColor),\n                onPressed: () {},\n              ),\n            ),\n          ),\n        ),\n        const SizedBox(height: 8),\n        Row(\n          children: [\n            const Icon(Icons.check_circle, color: primaryColor, size: 16),\n            const SizedBox(width: 4),\n            Text(\'Cellcard detected\', style: GoogleFonts.plusJakartaSans(color: primaryColor, fontSize: 12, fontWeight: FontWeight.w500)),\n          ],\n        )\n      ],\n    );\n  }\n}\n\nclass _RecentContacts extends StatelessWidget {\n  const _RecentContacts();\n\n  @override\n  Widget build(BuildContext context) {\n    return Column(\n      crossAxisAlignment: CrossAxisAlignment.start,\n      children: [\n        Text(\'Recent\', style: GoogleFonts.plusJakartaSans(color: Colors.grey[400], fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 1)),\n        const SizedBox(height: 12),\n        SizedBox(\n          height: 80,\n          child: ListView(\n            scrollDirection: Axis.horizontal,\n            children: const [\n              _NewContactButton(),\n              _RecentContact(name: \'Sophea\', imageUrl: \'https://lh3.googleusercontent.com/aida-public/AB6AXuA31WvsEwyZknY5Ut-XZtWuk_aiaxYYyanv0i0kh2cq-Yl6Il2XTkXjX9UEC3YqB_O7-D67LtABqkLVj90B6hBItfC6lA_hPcLojTIxtRQy7TRXjE1CnvWGtlW2LNofRoiefA13T2sIruO0ENu0kc2In3Kyt_fO8k-cZtTk64pncBUghtot8Vjp2txlIi3LYhPDDWQ-57dZmv2RlJ2LwiEDseJPyV80qn283mUz9_ZQZSwlhE-XMoCqPJKy0TUQC2IELfC7XAh251k\'),\n              _RecentContact(name: \'Dara\', imageUrl: \'https://lh3.googleusercontent.com/aida-public/AB6AXuBSWX_EC7NKGLQ7JbVvr179BTaDnLKeiI-9mj-ia_AXHRttBx_IKQrF9kCXnwEzrel-yPbhucyCR8qsTrd42vnVrovyevbyzQE3gMNYAzK5IF0KWNuiCCLfQG2H6hAQ_sIgsL0Bvs94FiNUqKA1K2SRYpz7BrLu6Bwn90aXIXzSFRpArF2liamBG1pR0NCiO-GGnHFNchonvxa9dTJ2uqnNbCqeSaqBQRF_NQmxyp39LMU_PXclr9atSbXutA-npOd_8FbuiGLIMak\'),\n              _RecentContact(name: \'Mom\', initial: \'M\', color: Colors.pink),\n              _RecentContact(name: \'Visal\', initial: \'V\', color: Colors.teal),\n            ],\n          ),\n        ),\n      ],\n    );\n  }\n}\n\nclass _NewContactButton extends StatelessWidget {\n  const _NewContactButton();\n\n  @override\n  Widget build(BuildContext context) {\n    const primaryColor = Color(0xFF13EC5B);\n    return Padding(\n      padding: const EdgeInsets.only(right: 16.0),\n      child: Column(\n        children: [\n          Container(\n            width: 56,\n            height: 56,\n            decoration: BoxDecoration(\n              shape: BoxShape.circle,\n              border: Border.all(color: Colors.grey[600]!, style: BorderStyle.solid, width: 2),\n            ),\n            child: Icon(Icons.add, color: Colors.grey[400], size: 28),\n          ),\n          const SizedBox(height: 8),\n          Text(\'New\', style: GoogleFonts.plusJakartaSans(color: Colors.grey[400], fontSize: 12)),\n        ],\n      ),\n    );\n  }\n}\n\nclass _RecentContact extends StatelessWidget {\n  final String name;\n  final String? imageUrl;\n  final String? initial;\n  final Color? color;\n\n  const _RecentContact({required this.name, this.imageUrl, this.initial, this.color});\n\n  @override\n  Widget build(BuildContext context) {\n    return Padding(\n      padding: const EdgeInsets.only(right: 16.0),\n      child: Column(\n        children: [\n          Container(\n            width: 56,\n            height: 56,\n            decoration: BoxDecoration(\n                shape: BoxShape.circle,\n                color: color?.withOpacity(0.2) ?? Colors.grey[800],\n            ),\n            child: ClipOval(\n              child: imageUrl != null \n                ? Image.network(imageUrl!, fit: BoxFit.cover)\n                : Center(child: Text(initial ?? \'\', style: GoogleFonts.plusJakartaSans(color: color, fontSize: 24, fontWeight: FontWeight.bold))), \n            )\n          ),\n          const SizedBox(height: 8),\n          Text(name, style: GoogleFonts.plusJakartaSans(color: Colors.grey[400], fontSize: 12)),\n        ],\n      ),\n    );\n  }\n}\n\nclass _CarrierSelection extends StatelessWidget {\n  final String selectedCarrier;\n  final Function(String) onCarrierSelected;\n\n  const _CarrierSelection({required this.selectedCarrier, required this.onCarrierSelected});\n\n  @override\n  Widget build(BuildContext context) {\n    return Column(\n      crossAxisAlignment: CrossAxisAlignment.start,\n      children: [\n        Text(\'Select Carrier\', style: GoogleFonts.plusJakartaSans(color: Colors.grey[400], fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 1)),\n        const SizedBox(height: 12),\n        Row(\n          children: [\n            Expanded(child: _CarrierButton(name: \'Cellcard\', logo: const Text(\'C\', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)), color: Colors.orange, isSelected: selectedCarrier == \'Cellcard\', onTap: () => onCarrierSelected(\'Cellcard\'))),\n            const SizedBox(width: 12),\n            Expanded(child: _CarrierButton(name: \'Smart\', logo: const Text(\'S\', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)), color: Colors.green, isSelected: selectedCarrier == \'Smart\', onTap: () => onCarrierSelected(\'Smart\'))),\n             const SizedBox(width: 12),\n            Expanded(child: _CarrierButton(name: \'Metfone\', logo: const Text(\'M\', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)), color: Colors.red, isSelected: selectedCarrier == \'Metfone\', onTap: () => onCarrierSelected(\'Metfone\'))),\n          ],\n        ),\n      ],\n    );\n  }\n}\n\nclass _CarrierButton extends StatelessWidget {\n  final String name;\n  final Widget logo;\n  final Color color;\n  final bool isSelected;\n  final VoidCallback onTap;\n\n  const _CarrierButton({required this.name, required this.logo, required this.color, required this.isSelected, required this.onTap});\n\n  @override\n  Widget build(BuildContext context) {\n    const primaryColor = Color(0xFF13EC5B);\n\n    return GestureDetector(\n      onTap: onTap,\n      child: Container(\n        height: 80,\n        decoration: BoxDecoration(\n          color: const Color(0xFF1C2E22),\n          borderRadius: BorderRadius.circular(16),\n          border: Border.all(color: isSelected ? primaryColor : Colors.grey[800]!, width: 2),\n        ),\n        child: Stack(\n          alignment: Alignment.center,\n          children: [\n            Column(\n              mainAxisAlignment: MainAxisAlignment.center,\n              children: [\n                Container(\n                  width: 40, height: 40,\n                  decoration: BoxDecoration(color: color, shape: BoxShape.circle),\n                  child: Center(child: logo),\n                ),\n                const SizedBox(height: 8),\n                 Text(name.toUpperCase(), style: GoogleFonts.plusJakartaSans(color: Colors.grey[400], fontSize: 10, fontWeight: FontWeight.bold)),\n              ],\n            ),\n             if(isSelected)\n              Positioned(\n                top: 8, right: 8,\n                child: Container(\n                  width: 20, height: 20,\n                  decoration: const BoxDecoration(color: primaryColor, shape: BoxShape.circle),\n                  child: const Icon(Icons.check, color: Colors.black, size: 14),\n                ),\n              )\n          ],\n        ),\n      ),\n    );\n  }\n}\n\n\nclass _AmountGrid extends StatelessWidget {\n  final String selectedAmount;\n  final Function(String) onAmountSelected;\n  const _AmountGrid({required this.selectedAmount, required this.onAmountSelected});\n\n  @override\n  Widget build(BuildContext context) {\n    final amounts = [\n      \'\$1.00\', \'\$2.00\', \'\$5.00\',\n      \'\$10.00\', \'\$20.00\', \'Custom\'\n    ];\n    return Column(\n      crossAxisAlignment: CrossAxisAlignment.start,\n      children: [\n        Row(\n          mainAxisAlignment: MainAxisAlignment.spaceBetween,\n          children: [\n             Text(\'Amount\', style: GoogleFonts.plusJakartaSans(color: Colors.grey[400], fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 1)),\n             Container(\n              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),\n              decoration: BoxDecoration(\n                color: const Color(0xFF1C2E22),\n                borderRadius: BorderRadius.circular(8)\n              ),\n              child: Text(\'USD\', style: GoogleFonts.plusJakartaSans(color: Colors.grey[400], fontSize: 12, fontWeight: FontWeight.w600))\n             )\n          ],\n        ),\n        const SizedBox(height: 12),\n        GridView.builder(\n          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 12, mainAxisSpacing: 12, childAspectRatio: 1.5),\n          itemCount: amounts.length,\n          shrinkWrap: true,\n          physics: const NeverScrollableScrollPhysics(),\n          itemBuilder: (context, index) {\n            final amount = amounts[index];\n            final isSelected = amount == selectedAmount;\n            return _AmountButton(amount: amount, isSelected: isSelected, onTap: () => onAmountSelected(amount));\n          },\n        ),\n      ],\n    );\n  }\n}\n\nclass _AmountButton extends StatelessWidget {\n  final String amount;\n  final bool isSelected;\n  final VoidCallback onTap;\n\n  const _AmountButton({required this.amount, required this.isSelected, required this.onTap});\n\n  @override\n  Widget build(BuildContext context) {\n    const primaryColor = Color(0xFF13EC5B);\n\n    return GestureDetector(\n      onTap: onTap,\n      child: Container(\n        decoration: BoxDecoration(\n          color: isSelected ? primaryColor : const Color(0xFF1C2E22),\n          borderRadius: BorderRadius.circular(16),\n          border: Border.all(color: isSelected ? primaryColor : Colors.grey[800]!),\n        ),\n        child: Center(\n          child: amount == \'\$5.00\' \n            ? Column(\n                mainAxisAlignment: MainAxisAlignment.center,\n                children: [\n                  Text(amount, style: GoogleFonts.plusJakartaSans(color: isSelected ? Colors.black : Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),\n                  Text(\'Popular\', style: GoogleFonts.plusJakartaSans(color: isSelected ? Colors.black.withOpacity(0.7) : Colors.grey[400], fontSize: 10, fontWeight: FontWeight.w600)),\n                ], \n              )\n            : Text(amount, style: GoogleFonts.plusJakartaSans(color: isSelected ? Colors.black : Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),\n        ),\n      ),\n    );\n  }\n}\n\nclass _PromoBanner extends StatelessWidget {\n  const _PromoBanner();\n\n  @override\n  Widget build(BuildContext context) {\n    return Container(\n      height: 128,\n      decoration: BoxDecoration(\n        gradient: const LinearGradient(colors: [Color(0xFF007BFF), Color(0xFF00C6FF)]),\n        borderRadius: BorderRadius.circular(24),\n      ),\n      child: Padding(\n        padding: const EdgeInsets.all(20.0),\n        child: Column(\n          crossAxisAlignment: CrossAxisAlignment.start,\n          children: [\n            Container(\n              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),\n              decoration: BoxDecoration(\n                color: Colors.white.withOpacity(0.2),\n                borderRadius: BorderRadius.circular(12),\n              ),\n              child: Text(\'PROMO\', style: GoogleFonts.plusJakartaSans(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),\n            ),\n            const SizedBox(height: 8),\n            Text(\'Get 50% cashback on your first top-up!\', style: GoogleFonts.plusJakartaSans(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold, height: 1.2)),\n          ],\n        ),\n      )\n    );\n  }\n}\n\nclass _BottomAction extends StatelessWidget {\n  const _BottomAction();\n\n  @override\n  Widget build(BuildContext context) {\n    const primaryColor = Color(0xFF13EC5B);\n    const primaryDarkColor = Color(0xFF0FA842);\n    const surfaceDark = Color(0xFF1C2E22);\n    \n    return Container(\n      color: surfaceDark,\n      padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),\n      child: Column(\n        mainAxisSize: MainAxisSize.min,\n        children: [\n          Row(\n            mainAxisAlignment: MainAxisAlignment.spaceBetween,\n            children: [\n              Text(\'Total Payment\', style: GoogleFonts.plusJakartaSans(color: Colors.grey[400], fontSize: 12)),\n              Text(\'\\$5.00\', style: GoogleFonts.plusJakartaSans(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),\n            ],\n          ),\n          const SizedBox(height: 16),\n          ElevatedButton(\n            onPressed: () {},\n            style: ElevatedButton.styleFrom(\n              backgroundColor: primaryColor,\n              foregroundColor: primaryDarkColor,\n              minimumSize: const Size(double.infinity, 56),\n              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),\n              shadowColor: primaryColor.withOpacity(0.3),\n              elevation: 10,\n            ),\n            child: Row(\n              mainAxisAlignment: MainAxisAlignment.spaceBetween,\n              children: [\n                Container(\n                  margin: const EdgeInsets.only(left: 4),\n                   padding: const EdgeInsets.all(8),\n                  decoration: BoxDecoration(color: Colors.white.withOpacity(0.3), shape: BoxShape.circle),\n                  child: const Icon(Icons.arrow_forward, color: Colors.black, size: 24),\n                ),\n                Text(\'Top Up Now\', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.black)),\n                const SizedBox(width: 48), // To balance the button\n              ],\n            ),\n          ),\n        ],\n      ),\n    );\n  }\n}\n
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+class MobileTopUpScreen extends StatefulWidget {
+  const MobileTopUpScreen({super.key});
+
+  @override
+  State<MobileTopUpScreen> createState() => _MobileTopUpScreenState();
+}
+
+class _MobileTopUpScreenState extends State<MobileTopUpScreen> {
+  String _selectedAmount = '\$5.00';
+  String _selectedCarrier = 'Cellcard';
+
+  @override
+  Widget build(BuildContext context) {
+    const surfaceDark = Color(0xFF1C2E22);
+    const backgroundDark = Color(0xFF102216);
+
+    return Scaffold(
+      backgroundColor: surfaceDark,
+      appBar: AppBar(
+        backgroundColor: surfaceDark,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          onPressed: () {},
+        ),
+        title: Text('Mobile Top-Up', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: Colors.white)),
+        centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.history, color: Colors.white),
+            onPressed: () {},
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 16),
+                  const _PhoneNumberInput(),
+                  const SizedBox(height: 24),
+                  const _RecentContacts(),
+                  const SizedBox(height: 24),
+                  _CarrierSelection(selectedCarrier: _selectedCarrier, onCarrierSelected: (carrier) => setState(() => _selectedCarrier = carrier)),
+                  const SizedBox(height: 32),
+                  _AmountGrid(selectedAmount: _selectedAmount, onAmountSelected: (amount) => setState(() => _selectedAmount = amount)),
+                  const SizedBox(height: 32),
+                  const _PromoBanner(),
+                  const SizedBox(height: 150), // Space for bottom sheet
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+      bottomSheet: const _BottomAction(),
+    );
+  }
+}
+
+class _PhoneNumberInput extends StatelessWidget {
+  const _PhoneNumberInput();
+
+  @override
+  Widget build(BuildContext context) {
+    const primaryColor = Color(0xFF13EC5B);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Phone Number', style: GoogleFonts.plusJakartaSans(color: Colors.grey[400], fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 1)),
+        const SizedBox(height: 12),
+        TextField(
+          controller: TextEditingController(text: '92 883 412'),
+          keyboardType: TextInputType.phone,
+          style: GoogleFonts.plusJakartaSans(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: const Color(0x33000000),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+            prefixIcon: Padding(
+              padding: const EdgeInsets.only(left: 16, top: 18, right: 8),
+              child: Text('+855', style: GoogleFonts.plusJakartaSans(color: Colors.grey[400], fontSize: 22, fontWeight: FontWeight.bold)),
+            ),
+            suffixIcon: Container(
+              margin: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                color: const Color(0xFF1C2E22),
+                borderRadius: BorderRadius.circular(12)
+              ),
+              child: IconButton(
+                icon: const Icon(Icons.contacts, color: primaryColor),
+                onPressed: () {},
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            const Icon(Icons.check_circle, color: primaryColor, size: 16),
+            const SizedBox(width: 4),
+            Text('Cellcard detected', style: GoogleFonts.plusJakartaSans(color: primaryColor, fontSize: 12, fontWeight: FontWeight.w500)),
+          ],
+        )
+      ],
+    );
+  }
+}
+
+class _RecentContacts extends StatelessWidget {
+  const _RecentContacts();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Recent', style: GoogleFonts.plusJakartaSans(color: Colors.grey[400], fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 1)),
+        const SizedBox(height: 12),
+        SizedBox(
+          height: 80,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            children: const [
+              _NewContactButton(),
+              _RecentContact(name: 'Sophea', imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA31WvsEwyZknY5Ut-XZtWuk_aiaxYYyanv0i0kh2cq-Yl6Il2XTkXjX9UEC3YqB_O7-D67LtABqkLVj90B6hBItfC6lA_hPcLojTIxtRQy7TRXjE1CnvWGtlW2LNofRoiefA13T2sIruO0ENu0kc2In3Kyt_fO8k-cZtTk64pncBUghtot8Vjp2txlIi3LYhPDDWQ-57dZmv2RlJ2LwiEDseJPyV80qn283mUz9_ZQZSwlhE-XMoCqPJKy0TUQC2IELfC7XAh251k'),
+              _RecentContact(name: 'Dara', imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBSWX_EC7NKGLQ7JbVvr179BTaDnLKeiI-9mj-ia_AXHRttBx_IKQrF9kCXnwEzrel-yPbhucyCR8qsTrd42vnVrovyevbyzQE3gMNYAzK5IF0KWNuiCCLfQG2H6hAQ_sIgsL0Bvs94FiNUqKA1K2SRYpz7BrLu6Bwn90aXIXzSFRpArF2liamBG1pR0NCiO-GGnHFNchonvxa9dTJ2uqnNbCqeSaqBQRF_NQmxyp39LMU_PXclr9atSbXutA-npOd_8FbuiGLIMak'),
+              _RecentContact(name: 'Mom', initial: 'M', color: Colors.pink),
+              _RecentContact(name: 'Visal', initial: 'V', color: Colors.teal),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _NewContactButton extends StatelessWidget {
+  const _NewContactButton();
+
+  @override
+  Widget build(BuildContext context) {
+    const primaryColor = Color(0xFF13EC5B);
+    return Padding(
+      padding: const EdgeInsets.only(right: 16.0),
+      child: Column(
+        children: [
+          Container(
+            width: 56,
+            height: 56,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: Colors.grey[600]!, style: BorderStyle.solid, width: 2),
+            ),
+            child: Icon(Icons.add, color: Colors.grey[400], size: 28),
+          ),
+          const SizedBox(height: 8),
+          Text('New', style: GoogleFonts.plusJakartaSans(color: Colors.grey[400], fontSize: 12)),
+        ],
+      ),
+    );
+  }
+}
+
+class _RecentContact extends StatelessWidget {
+  final String name;
+  final String? imageUrl;
+  final String? initial;
+  final Color? color;
+
+  const _RecentContact({required this.name, this.imageUrl, this.initial, this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 16.0),
+      child: Column(
+        children: [
+          Container(
+            width: 56,
+            height: 56,
+            decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: color?.withOpacity(0.2) ?? Colors.grey[800],
+            ),
+            child: ClipOval(
+              child: imageUrl != null 
+                ? Image.network(imageUrl!, fit: BoxFit.cover)
+                : Center(child: Text(initial ?? '', style: GoogleFonts.plusJakartaSans(color: color, fontSize: 24, fontWeight: FontWeight.bold))), 
+            )
+          ),
+          const SizedBox(height: 8),
+          Text(name, style: GoogleFonts.plusJakartaSans(color: Colors.grey[400], fontSize: 12)),
+        ],
+      ),
+    );
+  }
+}
+
+class _CarrierSelection extends StatelessWidget {
+  final String selectedCarrier;
+  final Function(String) onCarrierSelected;
+
+  const _CarrierSelection({required this.selectedCarrier, required this.onCarrierSelected});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Select Carrier', style: GoogleFonts.plusJakartaSans(color: Colors.grey[400], fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 1)),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(child: _CarrierButton(name: 'Cellcard', logo: const Text('C', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)), color: Colors.orange, isSelected: selectedCarrier == 'Cellcard', onTap: () => onCarrierSelected('Cellcard'))),
+            const SizedBox(width: 12),
+            Expanded(child: _CarrierButton(name: 'Smart', logo: const Text('S', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)), color: Colors.green, isSelected: selectedCarrier == 'Smart', onTap: () => onCarrierSelected('Smart'))),
+             const SizedBox(width: 12),
+            Expanded(child: _CarrierButton(name: 'Metfone', logo: const Text('M', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)), color: Colors.red, isSelected: selectedCarrier == 'Metfone', onTap: () => onCarrierSelected('Metfone'))),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _CarrierButton extends StatelessWidget {
+  final String name;
+  final Widget logo;
+  final Color color;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  const _CarrierButton({required this.name, required this.logo, required this.color, required this.isSelected, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    const primaryColor = Color(0xFF13EC5B);
+
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        height: 80,
+        decoration: BoxDecoration(
+          color: const Color(0xFF1C2E22),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: isSelected ? primaryColor : Colors.grey[800]!, width: 2),
+        ),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: 40, height: 40,
+                  decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+                  child: Center(child: logo),
+                ),
+                const SizedBox(height: 8),
+                 Text(name.toUpperCase(), style: GoogleFonts.plusJakartaSans(color: Colors.grey[400], fontSize: 10, fontWeight: FontWeight.bold)),
+              ],
+            ),
+             if(isSelected)
+              Positioned(
+                top: 8, right: 8,
+                child: Container(
+                  width: 20, height: 20,
+                  decoration: const BoxDecoration(color: primaryColor, shape: BoxShape.circle),
+                  child: const Icon(Icons.check, color: Colors.black, size: 14),
+                ),
+              )
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+class _AmountGrid extends StatelessWidget {
+  final String selectedAmount;
+  final Function(String) onAmountSelected;
+  const _AmountGrid({required this.selectedAmount, required this.onAmountSelected});
+
+  @override
+  Widget build(BuildContext context) {
+    final amounts = [
+      '\$1.00', '\$2.00', '\$5.00',
+      '\$10.00', '\$20.00', 'Custom'
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+             Text('Amount', style: GoogleFonts.plusJakartaSans(color: Colors.grey[400], fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 1)),
+             Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: const Color(0xFF1C2E22),
+                borderRadius: BorderRadius.circular(8)
+              ),
+              child: Text('USD', style: GoogleFonts.plusJakartaSans(color: Colors.grey[400], fontSize: 12, fontWeight: FontWeight.w600))
+             )
+          ],
+        ),
+        const SizedBox(height: 12),
+        GridView.builder(
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 12, mainAxisSpacing: 12, childAspectRatio: 1.5),
+          itemCount: amounts.length,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemBuilder: (context, index) {
+            final amount = amounts[index];
+            final isSelected = amount == selectedAmount;
+            return _AmountButton(amount: amount, isSelected: isSelected, onTap: () => onAmountSelected(amount));
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _AmountButton extends StatelessWidget {
+  final String amount;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  const _AmountButton({required this.amount, required this.isSelected, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    const primaryColor = Color(0xFF13EC5B);
+
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(
+          color: isSelected ? primaryColor : const Color(0xFF1C2E22),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: isSelected ? primaryColor : Colors.grey[800]!),
+        ),
+        child: Center(
+          child: amount == '\$5.00' 
+            ? Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(amount, style: GoogleFonts.plusJakartaSans(color: isSelected ? Colors.black : Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+                  Text('Popular', style: GoogleFonts.plusJakartaSans(color: isSelected ? Colors.black.withOpacity(0.7) : Colors.grey[400], fontSize: 10, fontWeight: FontWeight.w600)),
+                ], 
+              )
+            : Text(amount, style: GoogleFonts.plusJakartaSans(color: isSelected ? Colors.black : Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+        ),
+      ),
+    );
+  }
+}
+
+class _PromoBanner extends StatelessWidget {
+  const _PromoBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 128,
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(colors: [Color(0xFF007BFF), Color(0xFF00C6FF)]),
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.2),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text('PROMO', style: GoogleFonts.plusJakartaSans(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
+            ),
+            const SizedBox(height: 8),
+            Text('Get 50% cashback on your first top-up!', style: GoogleFonts.plusJakartaSans(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold, height: 1.2)),
+          ],
+        ),
+      )
+    );
+  }
+}
+
+class _BottomAction extends StatelessWidget {
+  const _BottomAction();
+
+  @override
+  Widget build(BuildContext context) {
+    const primaryColor = Color(0xFF13EC5B);
+    const primaryDarkColor = Color(0xFF0FA842);
+    const surfaceDark = Color(0xFF1C2E22);
+    
+    return Container(
+      color: surfaceDark,
+      padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text('Total Payment', style: GoogleFonts.plusJakartaSans(color: Colors.grey[400], fontSize: 12)),
+              Text('\$5.00', style: GoogleFonts.plusJakartaSans(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
+            ],
+          ),
+          const SizedBox(height: 16),
+          ElevatedButton(
+            onPressed: () {},
+            style: ElevatedButton.styleFrom(
+              backgroundColor: primaryColor,
+              foregroundColor: primaryDarkColor,
+              minimumSize: const Size(double.infinity, 56),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+              shadowColor: primaryColor.withOpacity(0.3),
+              elevation: 10,
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Container(
+                  margin: const EdgeInsets.only(left: 4),
+                   padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(color: Colors.white.withOpacity(0.3), shape: BoxShape.circle),
+                  child: const Icon(Icons.arrow_forward, color: Colors.black, size: 24),
+                ),
+                Text('Top Up Now', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.black)),
+                const SizedBox(width: 48), // To balance the button
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

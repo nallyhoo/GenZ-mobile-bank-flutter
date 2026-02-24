@@ -54,7 +54,9 @@ class _MyCardsScreenState extends State<MyCardsScreen> {
 }
 
 class _BackgroundGlow extends StatelessWidget {
-  final Alignment alignment;\n  final Color color;\n
+  final Alignment alignment;
+  final Color color;
+
   const _BackgroundGlow({required this.alignment, required this.color});
 
   @override
@@ -97,7 +99,8 @@ class _CustomAppBar extends StatelessWidget {
 }
 
 class _CardsCarousel extends StatelessWidget {
-  final Function(int) onPageChanged;\n
+  final Function(int) onPageChanged;
+
   const _CardsCarousel({required this.onPageChanged});
 
   @override
@@ -121,7 +124,8 @@ class _CardsCarousel extends StatelessWidget {
 }
 
 class _CardAndBalance extends StatelessWidget {
-  final bool isActive;\n
+  final bool isActive;
+
   const _CardAndBalance({required this.isActive});
 
   @override
@@ -133,7 +137,14 @@ class _CardAndBalance extends StatelessWidget {
             duration: const Duration(milliseconds: 300),
             scale: isActive ? 1.0 : 0.95,
             child: Column(
-                children: [\n                    isActive ? const _ActiveCard() : const _InactiveCard(),\n                    const SizedBox(height: 24),\n                    if (isActive) const _BalanceDisplay(),\n                ],\n            ),\n        ),\n    );
+                children: [
+                    isActive ? const _ActiveCard() : const _InactiveCard(),
+                    const SizedBox(height: 24),
+                    if (isActive) const _BalanceDisplay(),
+                ],
+            ),
+        ),
+    );
   }
 }
 
@@ -196,14 +207,24 @@ class _InactiveCard extends StatelessWidget {
 
 
 class _CardTopRow extends StatelessWidget {
-  final bool isVirtual;\n  const _CardTopRow({required this.isVirtual});
+  final bool isVirtual;
+  const _CardTopRow({required this.isVirtual});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        _GlassPanel(\n            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),\n            child: Row(\n                children: [\n                    Container(width: 8, height: 8, decoration: BoxDecoration(shape: BoxShape.circle, color: isVirtual ? Colors.green.shade400 : Colors.orange.shade400)),\n                    const SizedBox(width: 6),\n                    Text(isVirtual ? 'VIRTUAL' : 'PHYSICAL', style: GoogleFonts.manrope(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1)),\n                ],\n            ),\n        ),
+        _GlassPanel(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            child: Row(
+                children: [
+                    Container(width: 8, height: 8, decoration: BoxDecoration(shape: BoxShape.circle, color: isVirtual ? Colors.green.shade400 : Colors.orange.shade400)),
+                    const SizedBox(width: 6),
+                    Text(isVirtual ? 'VIRTUAL' : 'PHYSICAL', style: GoogleFonts.manrope(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1)),
+                ],
+            ),
+        ),
         Icon(Icons.contactless, color: Colors.white.withOpacity(isVirtual ? 0.8 : 0.4), size: 28),
       ],
     );
@@ -225,7 +246,10 @@ class _CardChip extends StatelessWidget {
 }
 
 class _CardBottomRow extends StatelessWidget {
-  final String cardNumber;\n  final String holderName;\n  final bool isInactive;\n  const _CardBottomRow({required this.cardNumber, required this.holderName, this.isInactive = false});
+  final String cardNumber;
+  final String holderName;
+  final bool isInactive;
+  const _CardBottomRow({required this.cardNumber, required this.holderName, this.isInactive = false});
 
   @override
   Widget build(BuildContext context) {
@@ -266,7 +290,9 @@ class _BalanceDisplay extends StatelessWidget {
 
 
 class _PaginationDots extends StatelessWidget {
-  final int selectedIndex;\n  final int itemCount;\n
+  final int selectedIndex;
+  final int itemCount;
+
   const _PaginationDots({required this.selectedIndex, required this.itemCount});
 
   @override
@@ -308,7 +334,10 @@ class _CardStatusToggle extends StatelessWidget {
 }
 
 class _ToggleButton extends StatelessWidget {
-  final String text;\n  final IconData icon;\n  final bool isSelected;\n
+  final String text;
+  final IconData icon;
+  final bool isSelected;
+
   const _ToggleButton({required this.text, required this.icon, required this.isSelected});
 
   @override
@@ -358,7 +387,9 @@ class _QuickActions extends StatelessWidget {
 }
 
 class _ActionChip extends StatelessWidget {
-  final IconData icon;\n  final String label;\n
+  final IconData icon;
+  final String label;
+
   const _ActionChip({required this.icon, required this.label});
 
   @override
@@ -413,7 +444,11 @@ class _RecentSpendingSheet extends StatelessWidget {
 }
 
 class _TransactionItem extends StatelessWidget {
-  final String emoji;\n  final String name;\n  final String time;\n  final String amount;\n
+  final String emoji;
+  final String name;
+  final String time;
+  final String amount;
+
   const _TransactionItem({required this.emoji, required this.name, required this.time, required this.amount});
 
   @override
@@ -423,26 +458,54 @@ class _TransactionItem extends StatelessWidget {
       child: Row(
         children: [
           CircleAvatar(backgroundColor: Colors.white.withOpacity(0.05), child: Text(emoji, style: const TextStyle(fontSize: 20))), 
-          const SizedBox(width: 12),\n          Expanded(\n            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [\n              Text(name, style: GoogleFonts.manrope(color: Colors.white, fontWeight: FontWeight.w600)),\n              Text(time, style: GoogleFonts.manrope(color: Colors.white.withOpacity(0.4), fontSize: 12)),\n            ]),\n          ), \n          Text(amount, style: GoogleFonts.manrope(color: Colors.white, fontWeight: FontWeight.bold)),\n        ],\n      ),\n    );
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(name, style: GoogleFonts.manrope(color: Colors.white, fontWeight: FontWeight.w600)),
+              Text(time, style: GoogleFonts.manrope(color: Colors.white.withOpacity(0.4), fontSize: 12)),
+            ]),
+          ), 
+          Text(amount, style: GoogleFonts.manrope(color: Colors.white, fontWeight: FontWeight.bold)),
+        ],
+      ),
+    );
   }
 }
 
 // UTILITY WIDGETS
 
 class _GlassPanel extends StatelessWidget {
-  final Widget child;\n  final EdgeInsets? padding;\n  final EdgeInsets? margin;\n  final BorderRadius? borderRadius;\n
+  final Widget child;
+  final EdgeInsets? padding;
+  final EdgeInsets? margin;
+  final BorderRadius? borderRadius;
+
   const _GlassPanel({required this.child, this.padding, this.margin, this.borderRadius});
 
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
         borderRadius: borderRadius ?? BorderRadius.circular(16),
-        child: BackdropFilter(\n            filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),\n            child: Container(\n                margin: margin,\n                padding: padding ?? const EdgeInsets.all(4),\n                decoration: BoxDecoration(\n                    color: Colors.white.withOpacity(0.08),\n                    borderRadius: borderRadius ?? BorderRadius.circular(16),\n                    border: Border.all(color: Colors.white.withOpacity(0.1)),\n                ), \n                child: child,\n            ),\n        ),\n    );
+        child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+            child: Container(
+                margin: margin,
+                padding: padding ?? const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                    color: Colors.white.withOpacity(0.08),
+                    borderRadius: borderRadius ?? BorderRadius.circular(16),
+                    border: Border.all(color: Colors.white.withOpacity(0.1)),
+                ), 
+                child: child,
+            ),
+        ),
+    );
   }
 }
 
 class _GlassIconButton extends StatelessWidget {
-  final IconData icon;\n  const _GlassIconButton({required this.icon});
+  final IconData icon;
+  const _GlassIconButton({required this.icon});
 
   @override
   Widget build(BuildContext context) {

@@ -53,7 +53,7 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
               _buildMasterSwitch(),
               const SizedBox(height: 32),
               _buildSection(
-                icon: Icons.shield_lock,
+                icon: Icons.security,
                 title: 'Security Updates',
                 children: [
                   _buildToggleItem(

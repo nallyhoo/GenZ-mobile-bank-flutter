@@ -96,7 +96,10 @@ class _FilterChips extends StatelessWidget {
 }
 
 class _FilterChip extends StatelessWidget {
-  final String label;\n  final IconData icon;\n  final bool isSelected;\n
+  final String label;
+  final IconData icon;
+  final bool isSelected;
+
   const _FilterChip({required this.label, required this.icon, this.isSelected = false});
 
   @override
@@ -141,7 +144,8 @@ class _TransactionList extends StatelessWidget {
 }
 
 class _DateHeader extends StatelessWidget {
-  final String date;\n  const _DateHeader({required this.date});
+  final String date;
+  const _DateHeader({required this.date});
 
   @override
   Widget build(BuildContext context) {
@@ -153,7 +157,14 @@ class _DateHeader extends StatelessWidget {
 }
 
 class _TransactionItem extends StatelessWidget {
-  final IconData icon;\n  final Color color;\n  final String title;\n  final String subtitle;\n  final String amount;\n  final String currency;\n  final bool isIncome;\n
+  final IconData icon;
+  final Color color;
+  final String title;
+  final String subtitle;
+  final String amount;
+  final String currency;
+  final bool isIncome;
+
   const _TransactionItem({required this.icon, required this.color, required this.title, required this.subtitle, required this.amount, required this.currency, this.isIncome = false});
 
   @override

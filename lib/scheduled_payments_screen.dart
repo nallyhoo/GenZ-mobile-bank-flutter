@@ -192,7 +192,16 @@ class _SectionHeader extends StatelessWidget {
 }
 
 class _PaymentItem extends StatelessWidget {
-  final IconData icon;\n  final Color iconColor;\n  final String title;\n  final String subtitle;\n  final String? nextPayment;\n  final String amount;\n  final String? status;\n  final Color? statusColor;\n  final Widget avatar;\n
+  final IconData icon;
+  final Color iconColor;
+  final String title;
+  final String subtitle;
+  final String? nextPayment;
+  final String amount;
+  final String? status;
+  final Color? statusColor;
+  final Widget avatar;
+
   const _PaymentItem({required this.icon, required this.iconColor, required this.title, required this.subtitle, this.nextPayment, required this.amount, this.status, this.statusColor, required this.avatar});
 
   @override
@@ -205,9 +214,76 @@ class _PaymentItem extends StatelessWidget {
         borderRadius: BorderRadius.circular(16)
        ),
        child: Row(
-        children: [\n          Stack(\n            clipBehavior: Clip.none,\n            children: [\n              avatar, \n              Positioned(\n                bottom: -2, right: -2, \n                child: Container(\n                  padding: const EdgeInsets.all(2), \n                  decoration: BoxDecoration(color: iconColor, shape: BoxShape.circle, border: Border.all(color: const Color(0xFF101922), width: 2)),\n                  child: Icon(icon, color: Colors.white, size: 10), \n                )\n              )\n            ]\n          ),\n          const SizedBox(width: 12),\n          Expanded(\n            child: Column(\n              crossAxisAlignment: CrossAxisAlignment.start, \n              children: [\n                Text(title, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),\n                const SizedBox(height: 4),\n                Row(\n                  children: [\n                    Text(subtitle, style: const TextStyle(color: Colors.grey, fontSize: 12)),\n                    if(nextPayment != null) ...[\n                      const Text(' • ', style: TextStyle(color: Colors.grey, fontSize: 12)),\n                      Text(nextPayment!, style: const TextStyle(color: Color(0xFF137fec), fontSize: 12, fontWeight: FontWeight.w600)),\n                    ]\n                  ],\n                )\n              ],\n            ), \n          ),\n          Column(\n            crossAxisAlignment: CrossAxisAlignment.end,\n            children: [\n              Text(amount, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),\n              if (status != null) ...[\n                const SizedBox(height: 4),\n                Chip(label: Text(status!, style: TextStyle(color: statusColor, fontSize: 10, fontWeight: FontWeight.bold)), backgroundColor: statusColor?.withOpacity(0.2), padding: EdgeInsets.zero, visualDensity: VisualDensity.compact),  \n              ]\n            ],\n          )\n        ],\n       ),  \n    );\n  }\n}
+        children: [
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              avatar, 
+              Positioned(
+                bottom: -2, right: -2, 
+                child: Container(
+                  padding: const EdgeInsets.all(2), 
+                  decoration: BoxDecoration(color: iconColor, shape: BoxShape.circle, border: Border.all(color: const Color(0xFF101922), width: 2)),
+                  child: Icon(icon, color: Colors.white, size: 10), 
+                )
+              )
+            ]
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start, 
+              children: [
+                Text(title, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    Text(subtitle, style: const TextStyle(color: Colors.grey, fontSize: 12)),
+                    if(nextPayment != null) ...[
+                      const Text(' • ', style: TextStyle(color: Colors.grey, fontSize: 12)),
+                      Text(nextPayment!, style: const TextStyle(color: Color(0xFF137fec), fontSize: 12, fontWeight: FontWeight.w600)),
+                    ]
+                  ],
+                )
+              ],
+            ), 
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(amount, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+              if (status != null) ...[
+                const SizedBox(height: 4),
+                Chip(label: Text(status!, style: TextStyle(color: statusColor, fontSize: 10, fontWeight: FontWeight.bold)), backgroundColor: statusColor?.withOpacity(0.2), padding: EdgeInsets.zero, visualDensity: VisualDensity.compact),  
+              ]
+            ],
+          )
+        ],
+       ),  
+    );
+  }
+}
 
-class _BottomNavBar extends StatelessWidget {\n  const _BottomNavBar();\n
+class _BottomNavBar extends StatelessWidget {
+  const _BottomNavBar();
+
   @override
   Widget build(BuildContext context) {
-    return BottomNavigationBar(\n      backgroundColor: const Color(0xFF101922),\n      type: BottomNavigationBarType.fixed,\n      selectedItemColor: const Color(0xFF137fec),\n      unselectedItemColor: Colors.grey[600],\n      showUnselectedLabels: true,\n      selectedLabelStyle: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold),\n      unselectedLabelStyle: const TextStyle(fontSize: 10),\n      items: const [\n        BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),\n        BottomNavigationBarItem(icon: Icon(Icons.credit_card), label: 'Payments'),\n        BottomNavigationBarItem(icon: Icon(Icons.calendar_month), label: 'Schedule'),\n        BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),\n      ],\n      currentIndex: 2, // Highlight Schedule\n    );\n  }\n}\n
+    return BottomNavigationBar(
+      backgroundColor: const Color(0xFF101922),
+      type: BottomNavigationBarType.fixed,
+      selectedItemColor: const Color(0xFF137fec),
+      unselectedItemColor: Colors.grey[600],
+      showUnselectedLabels: true,
+      selectedLabelStyle: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
+      unselectedLabelStyle: const TextStyle(fontSize: 10),
+      items: const [
+        BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+        BottomNavigationBarItem(icon: Icon(Icons.credit_card), label: 'Payments'),
+        BottomNavigationBarItem(icon: Icon(Icons.calendar_month), label: 'Schedule'),
+        BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+      ],
+      currentIndex: 2, // Highlight Schedule
+    );
+  }
+}
