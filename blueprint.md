@@ -1,51 +1,44 @@
-
-# GenZ Mobile App Blueprint
+# GenZ Bank App Blueprint
 
 ## Overview
 
-This document outlines the project structure, design, and features of the GenZ Mobile Banking App. The application will be a modern, visually appealing mobile banking solution for the Cambodian market, with a focus on a clean user interface and a great user experience.
+A modern mobile banking application for Gen-Z users in Cambodia, designed for ease of use, security, and a visually appealing experience. The app will provide core banking features like sending/receiving money, bill payments, and top-ups, with a focus on a seamless user journey from onboarding to daily use.
 
-## Style, Design, and Features (v1)
+## Style & Design Principles
 
-### Splash Screen
+*   **Theme:** Modern, dark theme (`#101922` background) with a vibrant accent color (`#137fec`).
+*   **Typography:** `Manrope` and `GoogleFonts` for a clean, readable, and modern feel. Font weights and sizes will be used to create a clear visual hierarchy.
+*   **Component Style:** Buttons and input fields will have rounded corners (`Radius.circular(12)`) and clear, consistent styling. Interactive elements will have subtle feedback.
+*   **Layout:** Use of `Padding`, `SizedBox`, and `Spacer` for balanced and clean layouts. Content will be centered and easy to read.
+*   **Iconography:** Material Design icons will be used for clarity and consistency.
 
-*   **Objective**: Create an engaging and visually dynamic entry point for the application that reflects the "GenZ" brand.
-*   **Design**: Dark theme, animated background, floating logo, and language switcher.
+## Implemented Features
 
-### Onboarding Carousel
+*   **Splash Screen:** An initial screen that shows while the app loads.
+*   **Onboarding Flow:** A three-slide carousel introducing the app's key features. Users can skip this flow.
+*   **Welcome Screen:** A screen that greets the user and provides options to either Login or Register.
+*   **Routing:** A complete declarative routing system using `go_router` has been set up to handle navigation between all application screens.
 
-*   **Objective**: Introduce users to the app's main features with a visually engaging carousel.
-*   **Design**: Full-screen, swipeable pages with 3D illustrations, descriptive text, and navigation controls.
+## Current Plan: Full UI Implementation
 
-### Welcome Screen
+The next phase is to build the UI for all the screens defined in the routing map. The placeholder screens will be replaced with fully designed, functional interfaces according to the app's style guide.
 
-*   **Objective**: Provide a clear and attractive entry point for users to either sign up or log in.
-*   **Design**:
-    *   A clean layout with a header, a central hero/visual area, and a prominent call-to-action section at the bottom.
+### Current Step: Build the Login Screen
 
-### Home Screen
+I will now implement the UI for the Login Screen (`/login`).
 
-*   **Objective**: Provide users with a central dashboard to view their account balance, access key features, and see recent activity.
-*   **Design**:
-    *   **Header**: Displays a greeting, user avatar, and notification button.
-    *   **Balance Card**: A prominent card showing the main account balance with a KHQR code button.
-    *   **Quick Actions**: A grid of icons for common actions like Send, Receive, Scan, and Top-up.
-    *   **Promo Banners**: A horizontally scrolling list of promotional banners.
-    *   **Recent Transactions**: A list of recent transactions.
-    *   **Bottom Navigation**: A navigation bar with icons for Home, History, Scan, Cards, and Profile.
+### Application Flow & Structure
 
-## Current Plan
-
-### Implement the Home Screen
-
-1.  **Create `lib/home_screen.dart`**: The main file for the home screen UI.
-2.  **Create Component Widgets**: To keep the code organized and reusable, create separate files for each major UI component:
-    *   `lib/widgets/balance_card.dart`
-    *   `lib/widgets/quick_actions.dart`
-    *   `lib/widgets/promo_banners.dart`
-    *   `lib/widgets/recent_transactions.dart`
-    *   `lib/widgets/bottom_nav_bar.dart`
-3.  **Build the UI**: Implement the UI for each component, following the design specified in the HTML.
-4.  **Assemble the Home Screen**: Integrate all the component widgets into the `HomeScreen`.
-5.  **Update Navigation**: Modify `lib/welcome_screen.dart` to navigate to the `HomeScreen` after a user logs in or gets started.
-6.  **Code Quality**: Format all new code and run the analyzer to check for issues.
+```
+- / (SplashScreen)
+- /onboarding (OnboardingScreen)
+- /welcome (WelcomeScreen)
+- /login (LoginScreen)
+- /register-phone (RegisterPhoneScreen)
+- /otp (OTPScreen)
+- /personal-info (PersonalInfoScreen)
+- /kyc (KYCScreen)
+- /set-pin (SetPINScreen)
+- /biometric (BiometricScreen)
+- /home (HomeScreen)
+```

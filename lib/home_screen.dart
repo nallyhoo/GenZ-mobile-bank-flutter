@@ -1,24 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/bill_payment_receipt_screen.dart';
-import 'package:myapp/card_security_details_screen.dart';
-import 'package:myapp/card_settings_screen.dart';
-import 'package:myapp/order_physical_card_screen.dart';
-import 'package:myapp/redeem_rewards_screen.dart';
-import 'package:myapp/referral_screen.dart';
-import 'package:myapp/rewards_hub_screen.dart';
-import 'package:myapp/savings_goals_screen.dart';
-import 'package:myapp/spending_analytics_screen.dart';
-import 'package:myapp/transaction_details_screen.dart';
-import 'package:myapp/transaction_history_screen.dart';
-import 'package:myapp/fixed_deposit_screen.dart';
-import 'package:myapp/round_up_savings_screen.dart';
-import 'package:myapp/profile_screen.dart';
-import 'package:myapp/security_settings_screen.dart';
-import 'package:myapp/linked_accounts_screen.dart';
-import 'package:myapp/help_and_support_screen.dart';
-import 'package:myapp/language_settings_screen.dart';
-import 'package:myapp/notification_settings_screen.dart';
-import 'package:myapp/about_and_legal_screen.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -26,93 +7,122 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFF101922),
       appBar: AppBar(
-        title: const Text('All Screens'),
-      ),
-      body: ListView(
-        children: [
-          ListTile(
-            title: const Text('Bill Payment Receipt Screen'),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const BillPaymentReceiptScreen())),
-          ),
-          ListTile(
-            title: const Text('Card Security Details Screen'),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CardSecurityDetailsScreen())),
-          ),
-          ListTile(
-            title: const Text('Card Settings Screen'),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CardSettingsScreen())),
-          ),
-          ListTile(
-            title: const Text('Order Physical Card Screen'),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const OrderPhysicalCardScreen())),
-          ),
-          ListTile(
-            title: const Text('Transaction History Screen'),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const TransactionHistoryScreen())),
-          ),
-          ListTile(
-            title: const Text('Transaction Details Screen'),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const TransactionDetailsScreen())),
-          ),
-          ListTile(
-            title: const Text('Spending Analytics Screen'),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SpendingAnalyticsScreen())),
-          ),
-          ListTile(
-            title: const Text('Rewards Hub Screen'),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RewardsHubScreen())),
-          ),
-           ListTile(
-            title: const Text('Redeem Rewards Screen'),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RedeemRewardsScreen())),
-          ),
-           ListTile(
-            title: const Text('Referral Screen'),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ReferralScreen())),
-          ),
-          ListTile(
-            title: const Text('Savings Goals Screen'),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SavingsGoalsScreen())),
-          ),
-          ListTile(
-            title: const Text('Fixed Deposit Screen'),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const FixedDepositScreen())),
-          ),
-          ListTile(
-            title: const Text('Round-Up Savings Screen'),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RoundUpSavingsScreen())),
-          ),
-          ListTile(
-            title: const Text('Profile Screen'),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ProfileScreen())),
-          ),
-          ListTile(
-            title: const Text('Security Settings Screen'),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SecuritySettingsScreen())),
-          ),
-          ListTile(
-            title: const Text('Linked Accounts Screen'),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LinkedAccountsScreen())),
-          ),
-          ListTile(
-            title: const Text('Help and Support Screen'),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HelpAndSupportScreen())),
-          ),
-           ListTile(
-            title: const Text('Language Settings Screen'),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LanguageSettingsScreen())),
-          ),
-          ListTile(
-            title: const Text('Notification Settings Screen'),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const NotificationSettingsScreen())),
-          ),
-          ListTile(
-            title: const Text('About & Legal Screen'),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AboutAndLegalScreen())),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        title: Text('Home', style: GoogleFonts.manrope(color: Colors.white, fontWeight: FontWeight.bold)),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.notifications_none, color: Colors.white),
+            onPressed: () {},
           ),
         ],
       ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Good Morning,',
+              style: GoogleFonts.manrope(color: Colors.grey[400], fontSize: 16),
+            ),
+            Text(
+              'John Doe',
+              style: GoogleFonts.manrope(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 24),
+            Container(
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                color: const Color(0xFF137fec),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Your Balance',
+                    style: GoogleFonts.manrope(color: Colors.white.withOpacity(0.8), fontSize: 16),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    '\$1,234.56',
+                    style: GoogleFonts.manrope(color: Colors.white, fontSize: 36, fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 24),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                _buildActionItem(context, Icons.send, 'Send'),
+                _buildActionItem(context, Icons.receipt, 'Request'),
+                _buildActionItem(context, Icons.scanner, 'Scan'),
+                _buildActionItem(context, Icons.more_horiz, 'More'),
+              ],
+            ),
+            const SizedBox(height: 24),
+            Text(
+              'Recent Transactions',
+              style: GoogleFonts.manrope(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 16),
+            _buildTransactionItem(
+              context,
+              icon: Icons.shopping_bag,
+              title: 'Shopping',
+              subtitle: 'Amazon',
+              amount: '-\$54.21',
+              color: Colors.orange,
+            ),
+            _buildTransactionItem(
+              context,
+              icon: Icons.fastfood,
+              title: 'Food',
+              subtitle: 'McDonald\'s',
+              amount: '-\$12.50',
+              color: Colors.red,
+            ),
+             _buildTransactionItem(
+              context,
+              icon: Icons.receipt_long,
+              title: 'Salary',
+              subtitle: 'From work',
+              amount: '+\$2500.00',
+              color: Colors.green,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildActionItem(BuildContext context, IconData icon, String label) {
+    return Column(
+      children: [
+        CircleAvatar(
+          radius: 30,
+          backgroundColor: Colors.grey[850],
+          child: Icon(icon, color: const Color(0xFF137fec), size: 30),
+        ),
+        const SizedBox(height: 8),
+        Text(label, style: GoogleFonts.manrope(color: Colors.white)),
+      ],
+    );
+  }
+
+  Widget _buildTransactionItem(BuildContext context, {required IconData icon, required String title, required String subtitle, required String amount, required Color color}) {
+    return ListTile(
+      leading: CircleAvatar(
+        backgroundColor: color.withOpacity(0.2),
+        child: Icon(icon, color: color),
+      ),
+      title: Text(title, style: GoogleFonts.manrope(color: Colors.white, fontWeight: FontWeight.bold)),
+      subtitle: Text(subtitle, style: GoogleFonts.manrope(color: Colors.grey[400])),
+      trailing: Text(amount, style: GoogleFonts.manrope(color: amount.startsWith('-') ? Colors.red : Colors.green, fontWeight: FontWeight.bold)),
     );
   }
 }

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/home_screen.dart';
+import 'package:myapp/app_router.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,9 +10,9 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp.router(
       debugShowCheckedModeBanner: false,
-      home: HomeScreen(),
+      routerConfig: AppRouter.router,
     );
   }
 }
